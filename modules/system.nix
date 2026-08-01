@@ -1,9 +1,8 @@
 { config, pkgs, ... }:
 {
-  nixosConfigurations.default = { config, pkgs, ... }: {
-    # Больше НЕ импортируем hardware.nix здесь
+  nixosConfigurations.mbb = { config, pkgs, ... }: {
+    # НЕ импортируем hardware.nix явно — import-tree подхватит его автоматически
 
-    # Загрузчик
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
 
@@ -14,7 +13,6 @@
     time.timeZone = "Asia/Irkutsk";
     i18n.defaultLocale = "en_US.UTF-8";
 
-    # Видео
     hardware.nvidia = {
       modesetting.enable = true;
       open = false;
@@ -31,13 +29,11 @@
     };
     hardware.opengl.enable = true;
 
-    # Bluetooth
     hardware.bluetooth = {
       enable = true;
       powerOnBoot = true;
     };
 
-    # Звук
     services.pipewire = {
       enable = true;
       pulse.enable = true;
@@ -52,19 +48,16 @@
 
     services.libinput.enable = true;
 
-    # Пользователь
     users.users.n = {
       isNormalUser = true;
       extraGroups = [ "wheel" "audio" "video" ];
       initialPassword = "ваш_пароль";  # установите пароль
     };
 
-    # Программы, которые включаются как модули NixOS
     programs.firefox.enable = true;
     programs.niri.enable = true;
     programs.amnezia-vpn.enable = true;
 
-    # Переменные окружения
     environment.sessionVariables = {
       XDG_SESSION_TYPE = "wayland";
       QT_QPA_PLATFORM = "wayland";
@@ -76,7 +69,6 @@
 
     environment.variables.EDITOR = "helix";
 
-    # Пакеты
     environment.systemPackages = with pkgs; [
       wget curl git
       alacritty wl-clipboard fuzzel bluetuith
@@ -88,7 +80,6 @@
       pcmanfm pinta kicad-small typst
     ];
 
-    # Включаем flakes
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
     system.stateVersion = "26.05";
