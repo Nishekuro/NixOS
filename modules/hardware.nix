@@ -36,6 +36,6 @@
   swapDevices = [ { device = "/dev/disk/by-uuid/fe3f4ddb-d4d3-4386-9f1a-2e2bcfc85929"; } ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-  # hardware.cpu.amd.updateMicrocode = true;
+  # hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.cpu.amd.updateMicrocode = true;
 }
