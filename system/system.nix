@@ -49,13 +49,15 @@
     };
   };
 
+  nix.settings.trusted-users = [ "root" "n" ];
+
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.n = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "audio" "video" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "audio" "video" "plugdev" ]; # Enable ‘sudo’ for the user.
   };
 
   programs.firefox.enable = true;
@@ -68,6 +70,7 @@
     CLUTTER_BACKEND = "wayland";
     NIXOS_OZONE_WL = "1";
     MOZ_ENABLE_WAYLAND = "1";
+    JULIA_NUM_THREADS = "8";
   };
 
   # # Пути, которые Home Manager требует при useUserPackages = true
@@ -80,7 +83,6 @@
     fuzzel
     bluetuith
     tinymist
-    helix
     arp-scan-rs
     brightnessctl
     amnezia-vpn
@@ -94,6 +96,7 @@
     pinta
     kicad-small
     typst
+    git
   ];
 
   environment.variables.EDITOR = "helix";
@@ -102,7 +105,9 @@
 
   system.stateVersion = "26.05";
 
+  boot.supportedFilesystems = [ "ntfs" "exfat" ];
 
-
+  nixpkgs.config.permittedInsecurePackages = [ "electron-39.8.10" ];
+  nixpkgs.config.allowUnfree = true;
 
 }

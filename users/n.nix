@@ -1,5 +1,7 @@
 { ... }: {
   home.username = "n";
   home.homeDirectory = "/home/n";
-  programs.bash.shellAliases.nrs = "sudo nixos-rebuild switch --flake ~/.nixos";
+  programs.nushell.shellAliases = {
+    nrs = "sudo nixos-rebuild switch --flake /home/n/.nixos";
+  };
 }

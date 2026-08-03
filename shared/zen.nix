@@ -4,7 +4,6 @@
     enable = true;
     setAsDefaultBrowser = true;
 
-    # Правильное имя опции для политик — "policies"
     policies = {
       DisableAppUpdate = true;
       DisableTelemetry = true;

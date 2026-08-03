@@ -29,31 +29,27 @@
     };
     zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
     import-tree.url = "github:vic/import-tree";
-    wrapper-manager = {
-      url = "github:viperML/wrapper-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = inputs @ { flake-parts, nixpkgs, home-manager, niri-flake, stylix, zapret-discord-youtube, import-tree, wrapper-manager, ... }:
-    flake-parts.lib.mkFlake { inherit inputs; } {
+  outputs = inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [ "x86_64-linux" ];
 
-      flake.nixosConfigurations.mbb = nixpkgs.lib.nixosSystem {
+      flake.nixosConfigurations.mbb = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
-          niri-flake.nixosModules.niri
-          home-manager.nixosModules.home-manager
-          stylix.nixosModules.stylix
-          zapret-discord-youtube.nixosModules.withTestTools
-          (import-tree ./system)
+          inputs.niri-flake.nixosModules.niri
+          inputs.home-manager.nixosModules.home-manager
+          inputs.stylix.nixosModules.stylix
+          inputs.zapret-discord-youtube.nixosModules.withTestTools
+          (inputs.import-tree ./system)
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit inputs; };
             home-manager.users.n = import ./users/n.nix;
             home-manager.users.root = import ./users/root.nix;
-            home-manager.sharedModules = [ (import-tree ./shared) ];
+            home-manager.sharedModules = [ (inputs.import-tree ./shared) ];
           }
         ];
       };

@@ -1,8 +1,5 @@
 { ... }: {
   programs.niri.settings = {
-      # ------------------------------------------------------------
-      # Input
-      # ------------------------------------------------------------
       input = {
         keyboard.xkb = {
           layout = "us,ru";
@@ -12,13 +9,11 @@
           tap = true;
           natural-scroll = true;
         };
+        mouse.enable = true;
         focus-follows-mouse = {
           enable = true;
         };
       };
-      # ------------------------------------------------------------
-      # Layout
-      # ------------------------------------------------------------
       layout = {
         gaps = 0;
         center-focused-column = "never";
@@ -34,19 +29,11 @@
         };
 
       };
-
-      # ------------------------------------------------------------
-      # Hotkey overlay, screenshots, animations
-      # ------------------------------------------------------------
-      hotkey-overlay = { };
-      screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
+      # hotkey-overlay = { };
+      # screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
       animations = {
         enable = true;
       };
-
-      # ------------------------------------------------------------
-      # Window rules (исправлено: match → matches, и список условий)
-      # ------------------------------------------------------------
       window-rules = [
         {
           matches = [
@@ -80,9 +67,6 @@
         }
       ];
 
-      # ------------------------------------------------------------
-      # Binds (исправлено: hotkey-overlay → { title = "..."; })
-      # ------------------------------------------------------------
       binds = {
         "Mod+Shift+Slash" = {
           action.show-hotkey-overlay = [ ];
@@ -285,11 +269,6 @@
         "Mod+Shift+V" = { action.switch-focus-between-floating-and-tiling = [ ]; };
         "Mod+W"       = { action.toggle-column-tabbed-display = [ ]; };
 
-        # Скриншоты (пока закомментированы)
-        # "Print"       = { action.screenshot = [ ]; };
-        # "Ctrl+Print"  = { action.screenshot-screen = [ ]; };
-        # "Alt+Print"   = { action.screenshot-window = [ ]; };
-
         "Mod+Escape" = {
           action.toggle-keyboard-shortcuts-inhibit = [ ];
           allow-inhibiting = false;
@@ -298,28 +277,18 @@
         "Ctrl+Alt+Delete" = { action.quit = [ ]; };
         "Mod+Shift+P" = { action.power-off-monitors = [ ]; };
       };
-
-      # ------------------------------------------------------------
-      # Gestures
-      # ------------------------------------------------------------
       gestures = {
         hot-corners = {
           enable = false;
         };
       };
 
-      # ------------------------------------------------------------
-      # Workspaces
-      # ------------------------------------------------------------
       workspaces = {
         main = { };
       };
 
-      # ------------------------------------------------------------
-      # Spawn at startup
-      # ------------------------------------------------------------
       spawn-at-startup = [
-        { command = [ "ironbar" ]; }
+        # { command = [ "ironbar" ]; }
         { command = [ "zen-twilight" ]; }
         { command = [ "alacritty" ]; }
       ];
