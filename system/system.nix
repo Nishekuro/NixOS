@@ -1,22 +1,5 @@
-{ inputs, self, ... }: {
-  flake.nixosConfigurations.mbb = inputs.nixpkgs.lib.nixosSystem {
-    system = "x86_64-linux";
-    modules = [
-      self.nixosModules.system
-      inputs.home-manager.nixosModules.home-manager {
-        home-manager = {
-          useGlobalPkgs = true;
-          useUserPackages = true;
-          users.n = self.homeModules.homeModule;
-        };
-      }
-    ];
-  };
+{ config, pkgs, ... }: {
 
-  flake.nixosModules.system = { config, pkgs, ... }: {
-    imports = [
-      self.nixosModules.hardware
-    ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -28,7 +11,7 @@
   networking.networkmanager.enable = false;
 
   # Set your time zone.
-  time.timeZone = "Asia/Irkutsk";
+  time.timeZone = "Asia/Krasnoyarsk";
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
@@ -47,7 +30,7 @@
       amdgpuBusId = "PCI:1:0:0";
     };
   };
-  hardware.opengl.enable = true;
+  hardware.graphics.enable = true;
 
   hardware.bluetooth = {
     enable = true;
@@ -76,7 +59,6 @@
   };
 
   programs.firefox.enable = true;
-  programs.niri.enable = true;
   programs.amnezia-vpn.enable = true;
 
   environment.sessionVariables = {
@@ -88,24 +70,19 @@
     MOZ_ENABLE_WAYLAND = "1";
   };
 
+  # # Пути, которые Home Manager требует при useUserPackages = true
+  # environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
+
   environment.systemPackages = with pkgs; [
     wget
     curl
-    git
-    # gcc
-    # rust-analyzer
-    # rustup
-    alacritty
     wl-clipboard
     fuzzel
     bluetuith
     tinymist
-    # clang
     helix
     arp-scan-rs
     brightnessctl
-    # gcc-arm-embedded
-    # pkgsCross.armv7l-hf-multiplatform.buildPackages.gcc
     amnezia-vpn
     ironbar
     testdisk
@@ -126,6 +103,6 @@
   system.stateVersion = "26.05";
 
 
-  };
+
 
 }
