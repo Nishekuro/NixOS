@@ -1,6 +1,9 @@
-{ config, pkgs, ... }: {
+{ lib, config, pkgs, ... }: {
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+
+  boot.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
+  boot.extraModulePackages = [ config.boot.kernelPackages.nvidiaPackages.stable ];
 
   networking.hostName = "mbb";
 
@@ -18,11 +21,11 @@
     package = config.boot.kernelPackages.nvidiaPackages.stable;
     prime = {
       offload = {
-        enable = true;
-        enableOffloadCmd = true;
+        enable = false;
+        enableOffloadCmd = false;
       };
-      nvidiaBusId = "PCI:6:0:0";
-      amdgpuBusId = "PCI:1:0:0";
+      nvidiaBusId = "PCI:1:0:0";
+      amdgpuBusId = "PCI:6:0:0";
     };
   };
   hardware.graphics.enable = true;
@@ -49,8 +52,9 @@
 
   users.users.n = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "audio" "video" "plugdev" ];  };
+    extraGroups = [ "wheel" "audio" "video" "plugdev" "render" ];  };
 
+  services.xserver.videoDrivers = [ "nvidia" ];
   programs.firefox.enable = true;
   programs.amnezia-vpn.enable = true;
 
@@ -85,6 +89,14 @@
     kicad-small
     typst
     git
+    pciutils
+    (writeShellScriptBin "nvidia-offload" ''
+      export __NV_PRIME_RENDER_OFFLOAD=1
+      export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
+      export __GLX_VENDOR_LIBRARY_NAME=nvidia
+      export __VK_LAYER_NV_optimus=NVIDIA_only
+      exec "$@"
+    '')
   ];
 
   environment.variables.EDITOR = "helix";
@@ -94,5 +106,9 @@
   system.stateVersion = "26.05";
 
   boot.supportedFilesystems = [ "ntfs" "exfat" ];
+
+  boot.blacklistedKernelModules = [ "nouveau" ];
+
+  nixpkgs.config.allowUnfree = true;
 
 }
