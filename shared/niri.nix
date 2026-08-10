@@ -1,5 +1,6 @@
-{ ... }: {
-  programs.niri.settings = {
+{ inputs, pkgs, ... }: {
+  programs.niri = {
+    settings = {
       input = {
         keyboard.xkb = {
           layout = "us,ru";
@@ -293,5 +294,5 @@
         { command = [ "alacritty" ]; }
       ];
     };
-
+ };
 }

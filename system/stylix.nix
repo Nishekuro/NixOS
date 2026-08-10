@@ -3,11 +3,7 @@
 {
   stylix = {
     enable = true;
-    # Цветовая схема
     base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-soft.yaml";
-    # Обои (опционально)
-    # image = ./path/to/your/wallpaper.jpg;
-    # Полярность (если не используется схема)
     polarity = "dark";
 
     # Шрифты (опционально)

@@ -1,7 +1,4 @@
 { config, pkgs, ... }: {
-
-
-  # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -10,10 +7,8 @@
   networking.wireless.iwd.enable = true;
   networking.networkmanager.enable = false;
 
-  # Set your time zone.
   time.timeZone = "Asia/Krasnoyarsk";
 
-  # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
   hardware.nvidia = {
@@ -50,15 +45,11 @@
   };
 
   nix.settings.trusted-users = [ "root" "n" ];
-
-  # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.n = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "audio" "video" "plugdev" ]; # Enable ‘sudo’ for the user.
-  };
+    extraGroups = [ "wheel" "audio" "video" "plugdev" ];  };
 
   programs.firefox.enable = true;
   programs.amnezia-vpn.enable = true;
@@ -72,9 +63,6 @@
     MOZ_ENABLE_WAYLAND = "1";
     JULIA_NUM_THREADS = "8";
   };
-
-  # # Пути, которые Home Manager требует при useUserPackages = true
-  # environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
 
   environment.systemPackages = with pkgs; [
     wget
@@ -106,8 +94,5 @@
   system.stateVersion = "26.05";
 
   boot.supportedFilesystems = [ "ntfs" "exfat" ];
-
-  nixpkgs.config.permittedInsecurePackages = [ "electron-39.8.10" ];
-  nixpkgs.config.allowUnfree = true;
 
 }
