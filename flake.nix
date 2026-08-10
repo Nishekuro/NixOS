@@ -37,6 +37,7 @@
 
       flake.nixosConfigurations.mbb = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
         modules = [
           inputs.niri-flake.nixosModules.niri
           inputs.home-manager.nixosModules.home-manager
@@ -49,7 +50,10 @@
             home-manager.extraSpecialArgs = { inherit inputs; };
             home-manager.users.n = import ./users/n.nix;
             home-manager.users.root = import ./users/root.nix;
-            home-manager.sharedModules = [ (inputs.import-tree ./shared) ];
+            home-manager.sharedModules = [
+              # inputs.niri-flake.homeModules.niri
+              (inputs.import-tree ./shared)
+              ];
           }
         ];
       };

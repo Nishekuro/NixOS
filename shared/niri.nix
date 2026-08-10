@@ -1,5 +1,8 @@
 { inputs, pkgs, ... }: {
   programs.niri = {
+    # enable = true;
+    # package = inputs.niri-flake.packages.${pkgs.system}.niri-unstable;
+    # package = pkgs.niri-unstable;
     settings = {
       input = {
         keyboard.xkb = {
