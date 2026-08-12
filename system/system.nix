@@ -49,7 +49,6 @@
 
   nix.settings.trusted-users = [ "root" "n" ];
   services.libinput.enable = true;
-  services.boinc.enable = true;
 
   users.users.n = {
     isNormalUser = true;
