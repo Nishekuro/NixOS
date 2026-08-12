@@ -49,6 +49,7 @@
 
   nix.settings.trusted-users = [ "root" "n" ];
   services.libinput.enable = true;
+  services.boinc.enable = true;
 
   users.users.n = {
     isNormalUser = true;
@@ -101,9 +102,38 @@
 
   boot.blacklistedKernelModules = [ "nouveau" ];
 
-  nixpkgs.config.allowUnfree = true;
   nixpkgs.config = {
-    cudaSupport = true;
+    allowUnfree = true;
   };
+
+  services.xserver.videoDrivers = [ "nvidia" ];
+  swapDevices = [
+    { device = "/swapfile"; size = 16384; }
+    { device = "/swap-subvol/swapfile64"; size = 65536; }
+  ];
+
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 100;
+    "vm.overcommit_memory" = 2; # Не выделять больше, чем есть физически
+    "vm.overcommit_ratio" = 90;  # Использовать 90% RAM + swap
+    "vm.min_free_kbytes" = 524288; # Резерв 512MB для ядра
+
+  };
+  nix.settings = {
+    substituters = [
+      "https://cache.nixos.org"
+    ];
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    ];
+  };
+
+
+  # nix.settings = {
+  #   max-jobs = 1; # Один процесс за раз
+  #   cores = 2;    # Максимум 2 ядра на процесс
+  # };
+  # 4. Отключить systemd-oomd (он убивает процессы слишком агрессивно)
+  systemd.oomd.enable = false;
 
 }
