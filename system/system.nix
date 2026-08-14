@@ -1,9 +1,14 @@
-{ lib, config, pkgs, ... }: {
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}: {
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.nvidiaPackages.stable ];
+  boot.kernelModules = ["nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm"];
+  boot.extraModulePackages = [config.boot.kernelPackages.nvidiaPackages.stable];
 
   networking.hostName = "mbb";
 
@@ -41,18 +46,19 @@
     wireplumber.extraConfig = {
       "bluetooth" = {
         "monitor.bluez.properties" = {
-          "bluez5.codecs" = [ "ldac" ];
+          "bluez5.codecs" = ["ldac"];
         };
       };
     };
   };
 
-  nix.settings.trusted-users = [ "root" "n" ];
+  nix.settings.trusted-users = ["root" "n"];
   services.libinput.enable = true;
 
   users.users.n = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "audio" "video" "plugdev" "render" ];  };
+    extraGroups = ["wheel" "audio" "video" "plugdev" "render" "boinc"];
+  };
 
   programs.firefox.enable = true;
   programs.amnezia-vpn.enable = true;
@@ -73,50 +79,50 @@
     wl-clipboard
     fuzzel
     bluetuith
-    tinymist
     arp-scan-rs
     brightnessctl
     amnezia-vpn
-    ironbar
-    testdisk
-    ltex-ls-plus
-    typstyle
-    tombi
-    nil
     pcmanfm
     pinta
     kicad-small
-    typst
     git
     pciutils
+    nom
+    statix
+    deadnix
+    glow
+    zola
   ];
 
-  environment.variables.EDITOR = "helix";
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = ["nix-command" "flakes"];
 
   system.stateVersion = "26.05";
 
-  boot.supportedFilesystems = [ "ntfs" "exfat" ];
+  boot.supportedFilesystems = ["ntfs" "exfat"];
 
-  boot.blacklistedKernelModules = [ "nouveau" ];
+  boot.blacklistedKernelModules = ["nouveau"];
 
   nixpkgs.config = {
     allowUnfree = true;
   };
 
-  services.xserver.videoDrivers = [ "nvidia" ];
+  services.xserver.videoDrivers = ["nvidia"];
   swapDevices = [
-    { device = "/swapfile"; size = 16384; }
-    { device = "/swap-subvol/swapfile64"; size = 65536; }
+    {
+      device = "/swapfile";
+      size = 16384;
+    }
+    {
+      device = "/swap-subvol/swapfile64";
+      size = 65536;
+    }
   ];
 
   boot.kernel.sysctl = {
     "vm.swappiness" = 100;
     "vm.overcommit_memory" = 2; # Не выделять больше, чем есть физически
-    "vm.overcommit_ratio" = 90;  # Использовать 90% RAM + swap
+    "vm.overcommit_ratio" = 90; # Использовать 90% RAM + swap
     "vm.min_free_kbytes" = 524288; # Резерв 512MB для ядра
-
   };
   nix.settings = {
     substituters = [
@@ -127,12 +133,9 @@
     ];
   };
 
-
-  # nix.settings = {
-  #   max-jobs = 1; # Один процесс за раз
-  #   cores = 2;    # Максимум 2 ядра на процесс
-  # };
-  # 4. Отключить systemd-oomd (он убивает процессы слишком агрессивно)
   systemd.oomd.enable = false;
 
+  systemd.tmpfiles.rules = [
+    "d /var/lib/boinc 0750 boinc boinc -"
+  ];
 }

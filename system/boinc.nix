@@ -43,4 +43,14 @@
       ExecStart = "${pkgs.boinc}/bin/boinccmd --project_attach https://gerasim.boinc.ru/ $GERASIM_KEY";
     };
   };
+
+  security.sudo-rs.extraConfig = ''
+    n ALL=(boinc) NOPASSWD: /run/current-system/sw/bin/sh
+  '';
+
+  # Если классический sudo
+  # security.sudo.extraConfig = ''
+  #   n ALL=(boinc) NOPASSWD: /run/current-system/sw/bin/sh
+  # '';
+
 }

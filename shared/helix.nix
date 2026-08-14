@@ -1,9 +1,27 @@
 {
+  pkgs,
+  ltex,
+  ...
+}: {
   programs.helix = {
     enable = true;
     defaultEditor = true;
+    extraPackages = with pkgs; [
+      nil
+      nixd
+      alejandra
+      markdown-oxide
+      marksman
+    ];
+
     settings = {
       editor = {
+        indent-guides = {
+          render = true;
+          character = "▏"; # "▏" "│", "┊", "⸽", " "
+          skip-levels = 1; # не рисовать нулевой уровень — чище
+        };
+
         default-yank-register = "+";
         clipboard-provider = "wayland";
         color-modes = true;
@@ -11,49 +29,31 @@
         lsp.display-progress-messages = true;
         cursor-shape.insert = "bar";
         auto-save.after-delay.enable = true;
-        whitespace.render = "all";
         soft-wrap.enable = true;
         inline-diagnostics = {
           cursor-line = "hint";
-          other-lines = "error";};
+          other-lines = "error";
         };
+      };
+    };
+
+    languages = {
+      languages-server.ltex-ls-plus = {
+        command = "${ltex.socket}/bin/ltex-socket";
+        config.ltex = ltex.config;
+      };
+      language = [
+        {
+          name = "nix";
+          auto-format = true;
+          formatter.command = "alejandra";
+          language-servers = ["nixd" "nil"];
+        }
+        {
+          name = "markdown";
+          language-servers = ["ltex-ls-plus"];
+        }
+      ];
     };
   };
 }
-
-
-# [language-server.rust-analyzer]
-# command = "rust-analyzer"
-
-# [language-server.ltex-ls-plus]
-# command = "ltex-ls-plus"
-# config.ltex.enabled = "typst"
-# config.ltex.language = "ru-RU"
-# config.ltex.additionalRules.motherTongue = "en-US"
-
-# [language-server.tinymist]
-# command = "tinymist"
-# config.lint.enabled = true
-# config.preview.background.enabled = true
-# config.preview.background.args = [
-#   "--data-plane-host=127.0.0.1:5000",
-#   "--invert-colors=auto",
-#   "--open",
-# ]
-
-# [[language]]
-# name = "rust"
-# language-servers = [ "rust-analyzer" ]
-
-# [[language]]
-# name = "toml"
-# language-servers = [ "tombi" ]
-
-# [[language]]
-# name = "typst"
-# language-servers = [
-#   "tinymist",
-#   "ltex-ls-plus",
-# ]
-# auto-format = true
-
