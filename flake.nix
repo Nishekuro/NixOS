@@ -1,13 +1,7 @@
 {
+  # Зависимости
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
-    import-tree.url = "github:vic/import-tree";
-
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
-    };
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -29,37 +23,57 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    nix-vscode-extentions = {
+
+    zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
+
+    nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = inputs:
-    inputs.flake-parts.lib.mkFlake {inherit inputs;} {
-      systems = ["x86_64-linux"];
+  outputs = inputs: let
+    system = "x86_64-linux";
+  in {
+    nixosConfigurations.mbb = inputs.nixpkgs.lib.nixosSystem {
+      inherit system;
+      specialArgs = {inherit inputs;};
+      modules = [
+        ./system/system.nix
+        ./system/hardware.nix
+        ./system/nh.nix
+        ./system/niri.nix
+        ./system/stylix.nix
+        ./system/syncthing.nix
+        ./system/zapret.nix
 
-      flake.nixosConfigurations.mbb = inputs.nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = {inherit inputs;};
-        modules = [
-          inputs.niri-flake.nixosModules.niri
-          inputs.home-manager.nixosModules.home-manager
-          inputs.stylix.nixosModules.stylix
-          inputs.zapret-discord-youtube.nixosModules.withTestTools
-          (inputs.import-tree ./system)
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = {inherit inputs;};
-            home-manager.users.n = import ./users/n.nix;
-            home-manager.users.root = import ./users/root.nix;
-            home-manager.sharedModules = [
-              # inputs.niri-flake.homeModules.niri
-              (inputs.import-tree ./shared)
+        # Все ниже должно быть помещено в свои файлы в imports
+        inputs.niri-flake.nixosModules.niri
+        inputs.stylix.nixosModules.stylix
+        inputs.zapret-discord-youtube.nixosModules.withTestTools
+        inputs.home-manager.nixosModules.home-manager
+
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            extraSpecialArgs = {inherit inputs;};
+            users.n = ./users/n.nix;
+
+            sharedModules = [
+              ./shared/shared.nix
+              ./shared/alacritty.nix
+              ./shared/helix.nix
+              ./shared/jujutsu.nix
+              ./shared/niri.nix
+              ./shared/nu.nix
+              ./shared/vscodium.nix
+              ./shared/zen.nix
+              ./shared/ltex-plus.nix
             ];
-          }
-        ];
-      };
+          };
+        }
+      ];
     };
+  };
 }

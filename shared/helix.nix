@@ -1,8 +1,4 @@
-{
-  pkgs,
-  ltex,
-  ...
-}: {
+{pkgs, ...}: {
   programs.helix = {
     enable = true;
     defaultEditor = true;
@@ -10,16 +6,16 @@
       nil
       nixd
       alejandra
-      markdown-oxide
-      marksman
+      # markdown-oxide
+      # marksman
     ];
 
     settings = {
       editor = {
         indent-guides = {
           render = true;
-          character = "▏"; # "▏" "│", "┊", "⸽", " "
-          skip-levels = 1; # не рисовать нулевой уровень — чище
+          character = "▏";
+          skip-levels = 1;
         };
 
         default-yank-register = "+";
@@ -38,10 +34,6 @@
     };
 
     languages = {
-      languages-server.ltex-ls-plus = {
-        command = "${ltex.socket}/bin/ltex-socket";
-        config.ltex = ltex.config;
-      };
       language = [
         {
           name = "nix";
