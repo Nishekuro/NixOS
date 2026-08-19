@@ -25,6 +25,11 @@
     };
 
     zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
+
+    nix-vscode-extensions = {
+      url = "github:nix-community/nix-vscode-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: let
@@ -41,6 +46,8 @@
         ./system/stylix.nix
         ./system/syncthing.nix
         ./system/zapret.nix
+
+        {nixpkgs.overlays = [inputs.nix-vscode-extensions.overlays.default];}
 
         # Все ниже должно быть помещено в свои файлы в imports
         inputs.niri-flake.nixosModules.niri
@@ -62,7 +69,7 @@
               ./shared/jujutsu.nix
               ./shared/niri.nix
               ./shared/nu.nix
-              # ./shared/vscodium.nix
+              ./shared/vscodium.nix
               ./shared/zen.nix
               ./shared/ltex-plus.nix
             ];

@@ -5,7 +5,6 @@
       enableExtensionUpdateCheck = false;
       extensions = with pkgs.vscode-extensions; [
         julialang.language-julia # Julia REPL, LSP, интерактивность
-        # vscodevim.vim              # опционально: vim keybindings
         jjk.jjk
       ];
     };

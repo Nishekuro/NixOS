@@ -33,7 +33,6 @@ in {
     profiles.default = {
       enableExtensionUpdateCheck = false;
       extensions = with pkgs.vscode-extensions; [
-        # valentjn.vscode-ltex # Каноничный и стабильный путь к LTeX+ в nixpkgs
         ltex-plus.vscode-ltex-plus
         foam.foam-vscode
       ];
