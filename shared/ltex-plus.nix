@@ -1,38 +1,49 @@
+# shared/ltex-plus.nix
 {pkgs, ...}: let
   ltexConfig = {
-    enabled = ["typst" "markdown"]; # типы проверяемых файлов
-    language = "ru-RU"; # приниманет не более одного языка
-
-    # Словари исключений
-    dictionary."ru-RU" = [
-      "NixOS"
-      "флейк"
-      "дендритный"
-    ];
-
-    # Выключить правила проверки граматики
+    enabled = ["typst" "markdown"];
+    language = "ru-RU";
+    dictionary."ru-RU" = ["NixOS" "флейк" "дендритный"];
     disabledRules."ru-RU" = ["RU_QUOTES"];
   };
 
   ltexPkg = pkgs.ltex-ls-plus.override {
     jvmOptions = [
-      "-Xms512m" # стартовый heap
-      "-XX:+UseG1GC" # G1 сборщик мусора
-      "-XX:+UseStringDeduplication" # дедупликация строк
-      "-XX:+AlwaysPreTouch" # pre-touch heap, меньше latency
+      "-Xms512m"
+      "-XX:+UseG1GC"
+      "-XX:+UseStringDeduplication"
+      "-XX:+AlwaysPreTouch"
     ];
   };
 in {
+  # --- HELIX ---
   programs.helix = {
     extraPackages = [ltexPkg];
-    languages.language-server.ltex-ls-plus = {
-      command = "ltex-ls-plus";
+    languages.language-server.ltex-ls = {
+      # ИСПРАВЛЕНО: бинарник называется ltex-ls
+      command = "ltex-ls";
       config.ltex = ltexConfig;
     };
   };
-}
-# languages-server.ltex-ls-plus = {
-#   command = "${ltex.socket}/bin/ltex-socket";
-#   config.ltex = ltex.config;
-# };
 
+  # --- VSCODIUM ---
+  programs.vscodium = {
+    enable = true;
+    # ИСПРАВЛЕНО: используем default, чтобы VSCodium подхватил конфиг без ручного переключения
+    profiles.default = {
+      enableExtensionUpdateCheck = false;
+      extensions = with pkgs.vscode-extensions; [
+        # valentjn.vscode-ltex # Каноничный и стабильный путь к LTeX+ в nixpkgs
+        ltex-plus.vscode-ltex-plus
+        foam.foam-vscode
+      ];
+      userSettings = {
+        "ltex.ltex-ls.path" = "${ltexPkg}";
+        "ltex.enabled" = ltexConfig.enabled;
+        "ltex.language" = ltexConfig.language;
+        "ltex.dictionary" = ltexConfig.dictionary;
+        "ltex.disabledRules" = ltexConfig.disabledRules;
+      };
+    };
+  };
+}

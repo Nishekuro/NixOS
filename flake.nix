@@ -25,11 +25,6 @@
     };
 
     zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
-
-    nix-vscode-extensions = {
-      url = "github:nix-community/nix-vscode-extensions";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = inputs: let
@@ -67,7 +62,7 @@
               ./shared/jujutsu.nix
               ./shared/niri.nix
               ./shared/nu.nix
-              ./shared/vscodium.nix
+              # ./shared/vscodium.nix
               ./shared/zen.nix
               ./shared/ltex-plus.nix
             ];
