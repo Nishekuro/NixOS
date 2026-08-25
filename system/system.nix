@@ -1,5 +1,4 @@
 {
-  lib,
   config,
   pkgs,
   ...
@@ -76,7 +75,6 @@
   environment.systemPackages = with pkgs; [
     wget
     curl
-    wl-clipboard
     fuzzel
     bluetuith
     arp-scan-rs
@@ -92,6 +90,11 @@
     deadnix
     glow
     zola
+    (mistral-rs.override
+      {
+        acceleration = "cuda";
+        cudaCapability = "8.9";
+      })
   ];
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
@@ -104,6 +107,7 @@
 
   nixpkgs.config = {
     allowUnfree = true;
+    # cudaSupport = true;
   };
 
   services.xserver.videoDrivers = ["nvidia"];

@@ -6,8 +6,14 @@
       nil
       nixd
       alejandra
-      # markdown-oxide
-      # marksman
+      wl-clipboard
+      rust-analyzer
+      rustfmt
+      tinymist
+      typstyle
+      markdown-oxide
+      marksman
+      tombi
     ];
 
     settings = {
@@ -26,6 +32,8 @@
         cursor-shape.insert = "bar";
         auto-save.after-delay.enable = true;
         soft-wrap.enable = true;
+        continue-comments = false;
+        line-number = "relative";
         inline-diagnostics = {
           cursor-line = "hint";
           other-lines = "error";
@@ -34,6 +42,22 @@
     };
 
     languages = {
+      language-server = {
+        tinymist = {
+          command = "tinymist";
+          config = {
+            formatterProseWrap = true;
+            lint.enabled = true;
+            projectResolution = "lockDatabase";
+            outputPath = "$dir/$name";
+            exportPdf = "never"; # Или "never", если принципиально нужен только ручной вызов
+            preview.background = {
+              enabled = true;
+              args = ["--data-plane-host=127.0.0.1:5001" "--invert-colors=auto"];
+            };
+          };
+        };
+      };
       language = [
         {
           name = "nix";
@@ -43,7 +67,24 @@
         }
         {
           name = "markdown";
-          language-servers = ["ltex-ls-plus"];
+          language-servers = ["markdown-oxide" "ltex-ls-plus"];
+        }
+        {
+          name = "rust";
+          auto-format = true;
+          formatter.command = "rustfmt";
+          language-servers = ["rust-analyzer"];
+        }
+        {
+          name = "typst";
+          auto-format = true;
+          # formatter.command = "typstyle";
+          language-servers = ["tinymist" "ltex-ls-plus"];
+        }
+        {
+          name = "toml";
+          auto-format = true;
+          language-servers = ["tombi"];
         }
       ];
     };

@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-let
+{pkgs, ...}: let
   mistral-rs-cuda = pkgs.mistral-rs.override {
     acceleration = "cuda";
     cudaCapability = "8.9";
@@ -78,21 +77,19 @@ let
       "$@"
   '';
 
-mistral-qwen-embed = pkgs.writeShellScriptBin "mistral-qwen-embed" ''
-  exec ${mistral-rs-cuda}/bin/mistralrs serve \
-    --port 8081 --host 127.0.0.1 --no-ui \
-    embedding \
-    --model-id "${qwen3-embed-model-dir}" \
-    --arch qwen3 \
-    --format plain \
-    --cpu \
-    --isq 8 \
-    --max-seq-len 512 \
-    "$@"
-'';
-
-in
-{
+  mistral-qwen-embed = pkgs.writeShellScriptBin "mistral-qwen-embed" ''
+    exec ${mistral-rs-cuda}/bin/mistralrs serve \
+      --port 8081 --host 127.0.0.1 --no-ui \
+      embedding \
+      --model-id "${qwen3-embed-model-dir}" \
+      --arch qwen3 \
+      --format plain \
+      --cpu \
+      --isq 8 \
+      --max-seq-len 512 \
+      "$@"
+  '';
+in {
   environment.systemPackages = [
     mistral-rs-cuda
     mistral-qwen

@@ -2,7 +2,7 @@
 {pkgs, ...}: let
   ltexConfig = {
     enabled = ["typst" "markdown"];
-    language = "ru-RU";
+    language = "auto";
     dictionary."ru-RU" = ["NixOS" "флейк" "дендритный"];
     disabledRules."ru-RU" = ["RU_QUOTES"];
   };

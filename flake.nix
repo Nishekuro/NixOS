@@ -46,6 +46,7 @@
         ./system/stylix.nix
         ./system/syncthing.nix
         ./system/zapret.nix
+        # ./system/mistral-rs.nix
 
         {nixpkgs.overlays = [inputs.nix-vscode-extensions.overlays.default];}
 
