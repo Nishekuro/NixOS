@@ -7,7 +7,8 @@
     julia-bin
     aichat
     clippy
-    mdbook
+    nix-output-monitor
+    freecad-wayland
   ];
 
   programs.nushell = {

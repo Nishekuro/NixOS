@@ -59,8 +59,13 @@
     extraGroups = ["wheel" "audio" "video" "plugdev" "render" "boinc"];
   };
 
-  programs.firefox.enable = true;
-  programs.amnezia-vpn.enable = true;
+  programs = {
+    amnezia-vpn.enable = true;
+    nh = {
+      enable = true;
+      flake = "/home/n/.nixos";
+    };
+  };
 
   environment.sessionVariables = {
     XDG_SESSION_TYPE = "wayland";
@@ -85,11 +90,11 @@
     kicad-small
     git
     pciutils
-    nom
     statix
     deadnix
     glow
     zola
+    unzip
     (mistral-rs.override
       {
         acceleration = "cuda";
