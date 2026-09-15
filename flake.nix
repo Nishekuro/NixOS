@@ -46,11 +46,11 @@
         ./system/stylix.nix
         ./system/syncthing.nix
         ./system/zapret.nix
+        ./system/fonts.nix
         # ./system/mistral-rs.nix
 
         {nixpkgs.overlays = [inputs.nix-vscode-extensions.overlays.default];}
 
-        # Все ниже должно быть помещено в свои файлы в imports
         inputs.niri-flake.nixosModules.niri
         inputs.stylix.nixosModules.stylix
         inputs.zapret-discord-youtube.nixosModules.withTestTools

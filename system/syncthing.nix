@@ -4,12 +4,11 @@
     user = "n";
     openDefaultPorts = true;
     systemService = true;
-    devices.rn10p.id = "RLPG6DZ-GBQNGEW-5GU5E2G-BCP52X6-E3ME3JW-26FEG5E-4P2VEPY-YTLXTQ7";
-    # guiAddress = "";
     dataDir = "/home/n/.syncthing";
     configDir = "/home/n/.config";
 
     settings = {
+      devices.rn10p.id = "RLPG6DZ-GBQNGEW-5GU5E2G-BCP52X6-E3ME3JW-26FEG5E-4P2VEPY-YTLXTQ7";
       options = {
         urAccepted = 3;
         globalAnnounceEnabled = true;

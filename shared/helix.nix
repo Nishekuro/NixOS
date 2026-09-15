@@ -10,7 +10,6 @@
       rust-analyzer
       rustfmt
       tinymist
-      typstyle
       markdown-oxide
       marksman
       tombi
@@ -18,12 +17,6 @@
 
     settings = {
       editor = {
-        indent-guides = {
-          render = true;
-          character = "▏";
-          skip-levels = 1;
-        };
-
         default-yank-register = "+";
         clipboard-provider = "wayland";
         color-modes = true;
@@ -34,9 +27,17 @@
         soft-wrap.enable = true;
         continue-comments = false;
         line-number = "relative";
+        gutters.line-numbers.min-width = 2;
+
         inline-diagnostics = {
           cursor-line = "hint";
           other-lines = "error";
+        };
+
+        indent-guides = {
+          render = true;
+          character = "▏";
+          skip-levels = 1;
         };
       };
     };
@@ -46,13 +47,12 @@
         tinymist = {
           command = "tinymist";
           config = {
-            formatterProseWrap = true;
+            formatterProseWrap = "sentence";
             lint.enabled = true;
-            projectResolution = "lockDatabase";
-            outputPath = "$dir/$name";
-            exportPdf = "never"; # Или "never", если принципиально нужен только ручной вызов
+            lint.when = "onType";
             preview.background = {
               enabled = true;
+              typstExtraArgs = ["main.typ"];
               args = ["--data-plane-host=127.0.0.1:5001" "--invert-colors=auto"];
             };
           };

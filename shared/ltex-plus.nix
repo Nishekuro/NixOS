@@ -1,8 +1,8 @@
-# shared/ltex-plus.nix
 {pkgs, ...}: let
   ltexConfig = {
     enabled = ["typst" "markdown"];
-    language = "auto";
+    # enabled = true;
+    language = "ru-RU";
     dictionary."ru-RU" = ["NixOS" "флейк" "дендритный"];
     disabledRules."ru-RU" = ["RU_QUOTES"];
   };
@@ -19,9 +19,9 @@ in {
   # --- HELIX ---
   programs.helix = {
     extraPackages = [ltexPkg];
-    languages.language-server.ltex-ls = {
+    languages.language-server.ltex-ls-plus = {
       # ИСПРАВЛЕНО: бинарник называется ltex-ls
-      command = "ltex-ls";
+      command = "ltex-ls-plus";
       config.ltex = ltexConfig;
     };
   };

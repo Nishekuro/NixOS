@@ -1,7 +1,9 @@
-{...}: {
+{pkgs, ...}: {
   home.username = "n";
   home.homeDirectory = "/home/n";
   # users/n.nix — замени ВЕСЬ блок boinc на этот
+
+  home.packages = with pkgs; [];
   programs.nushell.extraConfig = ''
     def "boinc status" [] {
       sudo -u boinc sh -c "cd /var/lib/boinc && boinccmd --get_project_status"

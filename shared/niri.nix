@@ -25,7 +25,7 @@
       layout = {
         gaps = 0;
         empty-workspace-above-first = true;
-        border.width = 2;
+        border.width = 1;
 
         preset-column-widths = [
           {proportion = 0.4;}
@@ -39,23 +39,32 @@
         enable = true;
       };
 
-      # === WINDOW RULES ===
-      window-rules = [
-      ];
-
       gestures = {
         hot-corners = {
           enable = false;
         };
       };
 
-      workspaces = {
-        main = {};
-      };
+      workspaces.main = {};
 
       spawn-at-startup = [
         {command = ["zen-twilight"];}
         {command = ["alacritty"];}
+      ];
+
+      # === WINDOW RULES ===
+      window-rules = [
+        {
+          matches = [{app-id = "Alacritty";}];
+          open-on-workspace = "main";
+          default-column-width = {proportion = 0.4;};
+        }
+        {
+          matches = [{app-id = "zen-twilight";}];
+          open-on-workspace = "main";
+          default-column-width = {proportion = 0.6;};
+          default-window-height = {proportion = 1.0;};
+        }
       ];
 
       binds = {
