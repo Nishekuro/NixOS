@@ -5,7 +5,6 @@
 }: {
   programs.niri = {
     settings = {
-      # === INPUT ===
       input = {
         keyboard.xkb = {
           layout = "us,ru";
@@ -21,7 +20,6 @@
         };
       };
 
-      # === LAYOUT ===
       layout = {
         gaps = 0;
         empty-workspace-above-first = true;
@@ -34,7 +32,6 @@
         ];
       };
 
-      # === ANIMATIONS ===
       animations = {
         enable = true;
       };
@@ -45,6 +42,8 @@
         };
       };
 
+      overview.workspace-shadow.enable = false;
+
       workspaces.main = {};
 
       spawn-at-startup = [
@@ -52,7 +51,6 @@
         {command = ["alacritty"];}
       ];
 
-      # === WINDOW RULES ===
       window-rules = [
         {
           matches = [{app-id = "Alacritty";}];
@@ -174,6 +172,16 @@
 
         "Mod+Shift+E" = {action.quit = [];};
         "Ctrl+Alt+Delete" = {action.quit = [];};
+        "Print" = {action.screenshot = {show-pointer = false;};};
+        "Mod+Print" = {action.screenshot-screen = {show-pointer = false;};};
+
+        "Mod+Alt+R" = {
+          action.spawn = [
+            "sh"
+            "-c"
+            "pkill -INT wf-recorder || wf-recorder -f ~/videos/recording-$(date +%s).mp4"
+          ];
+        };
       };
     };
   };

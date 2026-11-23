@@ -8,18 +8,10 @@
   i18n.defaultLocale = "en_US.UTF-8";
   system.stateVersion = "26.05";
   nixpkgs.config.allowUnfree = true;
-
+  nixpkgs.config.cudaSupport = true;
   nix.settings = {
     trusted-users = ["root" "n"];
     experimental-features = ["nix-command" "flakes"];
-    substituters = [
-      "https://cache.nixos.org"
-      "https://veloren-nix.cachix.org"
-    ];
-    trusted-public-keys = [
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-      "veloren-nix.cachix.org-1:zokfKJqVsNV6kI/oJdLF6TYBdNPYGSb+diMVQPn/5Rc="
-    ];
   };
 
   boot = {
@@ -29,12 +21,6 @@
     extraModulePackages = [config.boot.kernelPackages.nvidiaPackages.stable];
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
-    kernel.sysctl = {
-      "vm.swappiness" = 100;
-      "vm.overcommit_memory" = 2;
-      "vm.overcommit_ratio" = 90;
-      "vm.min_free_kbytes" = 524288;
-    };
   };
 
   networking = {
@@ -46,8 +32,21 @@
 
   hardware = {
     graphics.enable = true;
+    graphics.enable32Bit = true;
     bluetooth.enable = true;
     bluetooth.powerOnBoot = true;
+    sane.enable = true;
+    sane.extraBackends = [pkgs.hplipWithPlugin];
+    printers.ensureDefaultPrinter = "HP_M1132";
+    printers.ensurePrinters = [
+      {
+        name = "HP_M1132";
+        model = "HP/hp-laserjet_professional_m1132_mfp.ppd.gz";
+        deviceUri = "hp:/usb/HP_LaserJet_Professional_M1132_MFP?serial=000000000QH4HKGNPR1a";
+        description = "HP LaserJet Professional M1132 MFP";
+      }
+    ];
+
     nvidia = {
       modesetting.enable = true;
       open = false;
@@ -62,11 +61,31 @@
     };
   };
 
+  security.pam.services.greetd.enableGnomeKeyring = true;
+
   services = {
     resolved.enable = true;
     udisks2.enable = true;
     libinput.enable = true;
     xserver.videoDrivers = ["nvidia"];
+    udev.packages = [pkgs.probe-rs-tools];
+
+    greetd = {
+      enable = true;
+      settings = {
+        initial_session = {
+          user = "n";
+          command = "niri-session";
+        };
+        default_session = {
+          user = "n";
+          command = "niri-session";
+        };
+      };
+    };
+
+    printing.enable = true;
+    printing.drivers = [pkgs.hplipWithPlugin];
 
     pipewire = {
       enable = true;
@@ -118,6 +137,9 @@
     virt-manager = {
       enable = true;
     };
+
+    xwayland.enable = true;
+    gamescope.enable = true;
   };
 
   environment.sessionVariables = {
@@ -131,6 +153,8 @@
 
     WGPU_BACKEND = "vulkan";
     WEBKIT_DISABLE_DMABUF_RENDERER = "1";
+
+    SANE_DEFAULT_DEVICE = "hpaio:/usb/HP_LaserJet_Professional_M1132_MFP?serial=000000000QH4HKGNPR1a";
   };
 
   environment.systemPackages = with pkgs; [
@@ -142,7 +166,6 @@
     brightnessctl
     amnezia-vpn
     pcmanfm
-    pinta
     kicad-small
     git
     pciutils
@@ -151,11 +174,6 @@
     glow
     zola
     unzip
-    # (mistral-rs.override
-    #   {
-    #     acceleration = "cuda";
-    #     cudaCapability = "8.9";
-    #   })
     vulkan-loader
     vulkan-tools
     git-lfs
@@ -163,25 +181,37 @@
     udiskie
     yazi
     virt-viewer
+    mihomo
+    usbutils
+    kdePackages.okular
+    img2pdf
+    imagemagick
+    alsa-utils
+    wine
+    steam-run
+    gamescope
+    ((mistral-rs.override {cudaCapability = "89";}).overrideAttrs (old: {
+      env =
+        (old.env or {})
+        // {
+          CUDA_COMPUTE_CAP = "89"; # candle-kernels и cudaforge читают именно её [92][129]
+          CUDAFORGE_THREADS = "4"; # ограничение параллельных cicc [168]
+        };
+    }))
+    llmfit
   ];
 
   swapDevices = [
     {
-      device = "/swapfile";
-      size = 16384;
-    }
-    {
-      device = "/swap-subvol/swapfile64";
-      size = 65536;
+      device = "/var/lib/swapfile";
+      size = 32768;
     }
   ];
 
-  systemd.oomd.enable = false;
-  systemd.tmpfiles.rules = ["d /var/lib/boinc 0750 boinc boinc -"];
-
   xdg.portal = {
     enable = true;
-    extraPortals = [pkgs.xdg-desktop-portal-wlr pkgs.xdg-desktop-portal-gtk];
-    config.common.default = "*";
+    extraPortals = [pkgs.xdg-desktop-portal-gtk];
+
+    config.common.default = ["gtk" "wlr"];
   };
 }

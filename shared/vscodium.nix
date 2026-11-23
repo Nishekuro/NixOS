@@ -25,6 +25,7 @@ in {
         "julia.enableTelemetry" = true;
         "julia.symbolCacheDownload" = true;
         "julia.environmentPath" = ".";
+        # "julia.usePlotPane" = false;
 
         "terminal.integrated.defaultProfile.linux" = "nu";
       };
