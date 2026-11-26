@@ -18,14 +18,12 @@
       settings.show_banner = false;
       shellAliases = {
         BT = "bluetuith";
-        # ask = "aichat";
-        # qwen = "mistralrs serve --port 8080 --no-ui text -m Qwen/Qwen3-8B --isq q4k";
-        # qwenE = "mistralrs serve --port 8081 -no-ui embedding -m Qwen/Qwen3-Embedding-0.6B --cpu";
       };
 
       extraConfig = ''
         $env.config.buffer_editor = "hx"
         $env.config.edit_mode = "helix"
+        $env.PROMPT_COMMAND_RIGHT = ""
 
         $env.ORIGINAL_PROMPT = $env.PROMPT_COMMAND
 

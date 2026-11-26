@@ -1,9 +1,6 @@
-{
-  inputs,
-  pkgs,
-  ...
-}: {
+{...}: {
   programs.niri = {
+    # enable = true;
     settings = {
       input = {
         keyboard.xkb = {
@@ -23,7 +20,8 @@
       layout = {
         gaps = 0;
         empty-workspace-above-first = true;
-        border.width = 1;
+        border.width = 0;
+        shadow.enable = false;
 
         preset-column-widths = [
           {proportion = 0.4;}
@@ -44,10 +42,13 @@
 
       overview.workspace-shadow.enable = false;
 
-      workspaces.main = {};
+      workspaces = {
+        "2" = {name = "main";};
+        "3" = {name = "codium";};
+      };
 
       spawn-at-startup = [
-        {command = ["zen-twilight"];}
+        {command = ["zen-beta"];}
         {command = ["alacritty"];}
       ];
 
@@ -58,21 +59,25 @@
           default-column-width = {proportion = 0.4;};
         }
         {
-          matches = [{app-id = "zen-twilight";}];
+          matches = [{app-id = "zen-beta";}];
           open-on-workspace = "main";
           default-column-width = {proportion = 0.6;};
           default-window-height = {proportion = 1.0;};
+          shadow.enable = false;
+        }
+        {
+          matches = [{app-id = "codium";}];
+          open-on-workspace = "codium";
+          default-column-width = {proportion = 1.0;};
         }
       ];
 
       binds = {
         "Mod+T" = {
           action.spawn = ["alacritty"];
-          hotkey-overlay = {title = "Open a Terminal: alacritty";};
         };
         "Mod+D" = {
           action.spawn = ["fuzzel"];
-          hotkey-overlay = {title = "Run an Application: fuzzel";};
         };
 
         "XF86AudioRaiseVolume" = {

@@ -41,7 +41,7 @@
         ./system/system.nix
         ./system/hardware.nix
         # ./system/nh.nix
-        ./system/niri.nix
+        # ./system/niri.nix
         ./system/stylix.nix
         ./system/syncthing.nix
         ./system/zapret.nix

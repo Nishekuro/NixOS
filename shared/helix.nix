@@ -28,6 +28,7 @@
         continue-comments = false;
         line-number = "relative";
         gutters.line-numbers.min-width = 2;
+        gutters.layout = ["line-numbers" "spacer" "diff"];
 
         inline-diagnostics = {
           cursor-line = "hint";

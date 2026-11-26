@@ -8,10 +8,26 @@
     minicom
     typst
     bottom
-    discord
     wf-recorder
     qbittorrent
     stix-two
     airshipper
   ];
+
+  programs.ashell = {
+    enable = true;
+    systemd.enable = true;
+    settings = {
+      position = "Bottom";
+      appearance = {
+        font_name = "JetBrainsMono NF";
+        bar.serface = "solid";
+      };
+      animations.enabled = true;
+    };
+  };
+
+  programs.fuzzel = {
+    enable = true;
+  };
 }

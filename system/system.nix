@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  inputs,
   ...
 }: {
   time.timeZone = "Asia/Krasnoyarsk";
@@ -69,6 +68,7 @@
     libinput.enable = true;
     xserver.videoDrivers = ["nvidia"];
     udev.packages = [pkgs.probe-rs-tools];
+    zerotierone.enable = true;
 
     greetd = {
       enable = true;
@@ -140,6 +140,9 @@
 
     xwayland.enable = true;
     gamescope.enable = true;
+
+    niri.enable = true;
+    niri.package = pkgs.niri;
   };
 
   environment.sessionVariables = {
@@ -160,15 +163,11 @@
   environment.systemPackages = with pkgs; [
     wget
     curl
-    fuzzel
     bluetuith
     arp-scan-rs
     brightnessctl
     amnezia-vpn
-    pcmanfm
-    kicad-small
     git
-    pciutils
     statix
     deadnix
     glow
@@ -177,33 +176,31 @@
     vulkan-loader
     vulkan-tools
     git-lfs
-    eza
     udiskie
     yazi
-    virt-viewer
     mihomo
     usbutils
-    kdePackages.okular
     img2pdf
     imagemagick
     alsa-utils
     wine
     steam-run
     gamescope
-    ((mistral-rs.override {cudaCapability = "89";}).overrideAttrs (old: {
-      env =
-        (old.env or {})
-        // {
-          CUDA_COMPUTE_CAP = "89"; # candle-kernels и cudaforge читают именно её [92][129]
-          CUDAFORGE_THREADS = "4"; # ограничение параллельных cicc [168]
-        };
-    }))
     llmfit
+    (mistral-rs.override
+      {
+        cudaPackages = pkgs.cudaPackages_13_2;
+        cudaCapability = "89";
+      })
+    # (
+    #   thunderbird.override
+    #   {cudaSupport = false;}
+    # )
   ];
 
   swapDevices = [
     {
-      device = "/var/lib/swapfile";
+      device = "/swapfile";
       size = 32768;
     }
   ];
