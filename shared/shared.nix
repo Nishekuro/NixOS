@@ -12,6 +12,9 @@
     qbittorrent
     stix-two
     airshipper
+    pdfcraft
+    photocraft
+    microfetch
   ];
 
   programs.ashell = {
@@ -20,7 +23,7 @@
     settings = {
       position = "Bottom";
       appearance = {
-        font_name = "JetBrainsMono NF";
+        font_name = "JetBrainsMono NFM";
         bar.serface = "solid";
       };
       animations.enabled = true;

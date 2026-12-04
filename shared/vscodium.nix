@@ -27,7 +27,7 @@ in {
         "julia.environmentPath" = ".";
         # "julia.usePlotPane" = false;
 
-        "terminal.integrated.defaultProfile.linux" = "nu";
+        "terminal.integrated.defaultProfile.linux" = "nushell";
       };
     };
   };

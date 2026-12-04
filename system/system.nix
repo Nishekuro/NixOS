@@ -143,6 +143,13 @@
 
     niri.enable = true;
     niri.package = pkgs.niri;
+    appimage = {
+      enable = true;
+      binfmt = true;
+      package = pkgs.appimage-run.override {
+        extraPkgs = pkgs: [pkgs.haskellPackages.libfuse3];
+      };
+    };
   };
 
   environment.sessionVariables = {
