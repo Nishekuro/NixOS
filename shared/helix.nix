@@ -12,7 +12,7 @@
       tinymist
       markdown-oxide
       marksman
-      tombi
+      taplo
     ];
 
     settings = {
@@ -53,8 +53,8 @@
             lint.when = "onType";
             preview.background = {
               enabled = true;
-              typstExtraArgs = ["main.typ"];
-              args = ["--data-plane-host=127.0.0.1:5001" "--invert-colors=auto"];
+              # typstExtraArgs = ["main.typ"];
+              args = ["--data-plane-host=127.0.0.1:5001" "--invert-colors=never"];
             };
           };
         };
@@ -81,11 +81,12 @@
           auto-format = true;
           # formatter.command = "typstyle";
           language-servers = ["tinymist" "ltex-ls-plus"];
+          roots = ["flake.nix"];
         }
         {
           name = "toml";
           auto-format = true;
-          language-servers = ["tombi"];
+          language-servers = ["taplo"];
         }
       ];
     };

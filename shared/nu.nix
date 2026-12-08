@@ -17,7 +17,7 @@
       enable = true;
       settings.show_banner = false;
       shellAliases = {
-        BT = "bluetuith";
+        BT = "bluetui";
       };
 
       extraConfig = ''

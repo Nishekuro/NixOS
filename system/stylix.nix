@@ -34,6 +34,8 @@
       };
       sizes = {
         terminal = 11.7;
+        applications = 12;
+        desktop = 12;
       };
     };
   };
@@ -42,7 +44,7 @@
     system.nixos.tags = ["light-theme"];
     stylix = {
       polarity = "light";
-      base16Scheme = "${pkgs.base16-schemes}/share/themes/solarized-light.yaml";
+      base16Scheme = "${pkgs.base16-schemes}/share/themes/one-light.yaml";
     };
   };
 

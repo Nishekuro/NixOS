@@ -16,7 +16,11 @@
   home-manager.backupFileExtension = "backup";
 
   boot = {
-    blacklistedKernelModules = ["nouveau"];
+    blacklistedKernelModules = [
+      "nouveau"
+      "clevo_wmi"
+      "clevo_acpi"
+    ];
     kernelModules = ["nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "hid-ite8291r3"];
     supportedFilesystems = ["ntfs" "exfat" "vfat"];
     extraModulePackages = [config.boot.kernelPackages.nvidiaPackages.stable];
@@ -26,16 +30,22 @@
 
   networking = {
     hostName = "mbb";
-    wireless.iwd.enable = true;
-    networkmanager.enable = false;
-    nameservers = ["1.1.1.1" "8.8.8.8"];
+
+    networkmanager = {
+      enable = true;
+      connectionConfig = {
+        "ipv4.ignore-auto-dns" = true;
+        "ipv6.ignore-auto-dns" = true;
+        "ipv4.dns" = "1.1.1.1;8.8.8.8;";
+        "ipv6.dns" = "2606:4700:4700::1111;2001:4860:4860::8888;";
+      };
+    };
   };
 
   hardware = {
+    tuxedo-drivers.enable = true;
     graphics.enable = true;
     graphics.enable32Bit = true;
-    bluetooth.enable = true;
-    bluetooth.powerOnBoot = true;
     sane.enable = true;
     sane.extraBackends = [pkgs.hplipWithPlugin];
     printers.ensureDefaultPrinter = "HP_M1132";
@@ -47,6 +57,12 @@
         description = "HP LaserJet Professional M1132 MFP";
       }
     ];
+
+    bluetooth = {
+      enable = true;
+      powerOnBoot = true;
+      settings.General.Experimental = true;
+    };
 
     nvidia = {
       modesetting.enable = true;
@@ -71,6 +87,8 @@
     xserver.videoDrivers = ["nvidia"];
     udev.packages = [pkgs.probe-rs-tools];
     zerotierone.enable = true;
+    upower.enable = true;
+    dbus.packages = [pkgs.iwd];
 
     greetd = {
       enable = true;
@@ -112,7 +130,7 @@
 
   users.users.n = {
     isNormalUser = true;
-    extraGroups = ["wheel" "audio" "video" "plugdev" "render" "boinc" "lp" "scanner" "libvirtd"];
+    extraGroups = ["wheel" "audio" "video" "plugdev" "render" "boinc" "lp" "scanner" "libvirtd" "networkmanager"];
   };
   users.groups.libvirtd.members = ["n"];
 
@@ -172,7 +190,7 @@
   environment.systemPackages = with pkgs; [
     wget
     curl
-    bluetuith
+    bluetui
     arp-scan-rs
     brightnessctl
     amnezia-vpn
@@ -196,6 +214,7 @@
     gamescope
     llmfit
     ripgrep
+    openrgb-with-all-plugins
     # (mistral-rs.override
     #   {
     #     cudaPackages = pkgs.cudaPackages_13_2;

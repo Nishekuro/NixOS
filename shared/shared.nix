@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   programs.bash.enable = false;
   programs.home-manager.enable = true;
   home.stateVersion = "26.11";
@@ -8,7 +12,6 @@
     minicom
     typst
     bottom
-    wf-recorder
     qbittorrent
     stix-two
     airshipper
@@ -19,12 +22,19 @@
     anyrun-provider
     oculante
     celluloid
-    kooha
     wordcraft
     deckcraft
     gridcraft
     filmcraft
     soundcraft
+    termusic
+    amberol
+    gapless
+    rmpc
+    wl-screenrec
+    tt
+    dua
+    mindustry-wayland
   ];
 
   programs.ashell = {
@@ -34,7 +44,9 @@
       region = "ru-RU";
       language = "en-US";
       position = "Bottom";
+      animations.enabled = true;
       appearance = {
+        scale_factor = 1.2;
         font_name = "JetBrainsMono NFM";
         bar = {
           surface = "solid";
@@ -42,11 +54,15 @@
           margin = "none";
         };
       };
-      animations.enabled = true;
       modules = {
         left = ["Settings" "SystemInfo" "Tray" "Privacy"];
         center = ["MediaPlayer"];
         right = ["KeyboardLayout" "Tempo" "Notifications"];
+      };
+      settings = {
+        keyboard_backlight_slider = true;
+        battery_format = "IconAndPercentage";
+        indicators = ["IdleInhibitor" "PowerProfile" "Audio" "Microphone" "Bluetooth" "Network" "Vpn" "Battery"];
       };
       system_info.indicators = [
         "Cpu"
@@ -94,12 +110,32 @@
 
   programs.vesktop = {
     enable = true;
+    settings = {
+      opener = {
+        edit = [
+          {
+            run = ''hx "$@"'';
+            block = true;
+            for = "unix";
+          }
+        ];
+      };
+    };
+  };
+
+  services.playerctld.enable = true;
+  services.mpd.enable = true;
+
+  services.udiskie = {
+    enable = true;
+    automount = true;
+    notify = true;
+    tray = "auto";
   };
 
   stylix.targets.zen-browser.enable = false;
   stylix.targets.zen-browser.profileNames = ["f51a9t3l.Default Profile"];
   stylix.targets.gtk.extraCss = ''
-    /* Убираем скругления углов у всех окон, панелей и всплывающих элементов */
     window,
     window.background,
     window.csd,
@@ -120,7 +156,6 @@
       border-bottom-right-radius: 0px;
     }
 
-    /* Убираем внешние тени (CSD) и невидимые отступы вокруг окон */
     decoration,
     decoration:backdrop,
     window.csd,

@@ -21,4 +21,7 @@ in {
   home.homeDirectory = "/home/n";
 
   home.packages = [themeToggle];
+  imports = [
+    ./folders.nix
+  ];
 }

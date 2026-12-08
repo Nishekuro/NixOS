@@ -19,8 +19,10 @@ in {
         };
         "julia.format.indent" = 4;
         "editor.renderLineHighlight" = "none";
-        "workbench.panel.defaultLocation" = "right";
-        "terminal.integrated.defaultLocation" = "editor";
+        "workbench.panel.defaultLocation" = "bottom";
+        "workbench.panel.alignment" = "right";
+        "terminal.integrated.defaultLocation" = "view";
+        "julia.enablePlotNavigator" = true;
         "terminal.integrated.defaultProfile.linux" = "nu";
         "terminal.integrated.profiles.linux" = {
           "nu" = {

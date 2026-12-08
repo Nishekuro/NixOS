@@ -15,10 +15,11 @@
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
     zen-browser.inputs.home-manager.follows = "home-manager";
 
-    zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
-
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
     nix-vscode-extensions.inputs.nixpkgs.follows = "nixpkgs";
+
+    zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
+    zapret-discord-youtube.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs: let
@@ -32,14 +33,14 @@
         ./system/hardware.nix
         ./system/stylix.nix
         ./system/syncthing.nix
-        ./system/zapret.nix
         ./system/fonts.nix
+        ./system/zapret.nix
 
         {nixpkgs.overlays = [inputs.nix-vscode-extensions.overlays.default];}
 
+        inputs.zapret-discord-youtube.nixosModules.withTestTools
         inputs.niri-flake.nixosModules.niri
         inputs.stylix.nixosModules.stylix
-        inputs.zapret-discord-youtube.nixosModules.withTestTools
         inputs.home-manager.nixosModules.home-manager
 
         {
