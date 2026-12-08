@@ -1,33 +1,32 @@
 {pkgs, ...}: let
-  juliaWrapped = pkgs.writeShellScriptBin "julia" ''
-    export LD_LIBRARY_PATH="''${NIX_LD_LIBRARY_PATH:-/run/current-system/sw/share/nix-ld/lib}:$LD_LIBRARY_PATH"
-    exec ${pkgs.julia}/bin/julia "$@"
-  '';
+  julia = pkgs.julia; # 1.10.x: с LS ведёт себя предсказуемее
 in {
-  home.packages = [
-    juliaWrapped
-    pkgs.cmake
-    pkgs.pkg-config
-  ];
+  home.packages = [julia]; # REPL в терминале — тот же бинарь, что в редакторе
 
   programs.vscodium = {
-    enable = true;
+    enable = true; # package = pkgs.vscodium по умолчанию
     profiles.default = {
-      enableExtensionUpdateCheck = false;
-      extensions = with pkgs.vscode-extensions; [
-        julialang.language-julia
-        jjk.jjk
-      ];
+      extensions = [pkgs.vscode-extensions.julialang.language-julia];
+      enableExtensionUpdateCheck = false; # версии расширений задаёт nixpkgs, не маркетплейс
       userSettings = {
-        "julia.executablePath" = "${juliaWrapped}/bin/julia";
-        "julia.useJuliaup" = false;
-        "telemetry.telemetryLevel" = "all";
-        "julia.enableTelemetry" = true;
-        "julia.symbolCacheDownload" = true;
-        "julia.environmentPath" = ".";
-        # "julia.usePlotPane" = false;
-
-        "terminal.integrated.defaultProfile.linux" = "nushell";
+        "julia.executablePath" = "${julia}/bin/julia";
+        "julia.languageServerExecutablePath" = "${julia}/bin/julia";
+        "julia.useJuliaup" = false; # juliaup нет и не будет
+        "julia.trace.server" = "verbose"; # временно: Output → Julia Language Server
+        "[julia]" = {
+          "editor.defaultFormatter" = "julialang.language-julia";
+          "editor.formatOnSave" = true;
+        };
+        "julia.format.indent" = 4;
+        "editor.renderLineHighlight" = "none";
+        "workbench.panel.defaultLocation" = "right";
+        "terminal.integrated.defaultLocation" = "editor";
+        "terminal.integrated.defaultProfile.linux" = "nu";
+        "terminal.integrated.profiles.linux" = {
+          "nu" = {
+            "path" = "nu";
+          };
+        };
       };
     };
   };

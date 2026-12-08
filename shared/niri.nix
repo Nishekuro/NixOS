@@ -77,7 +77,7 @@
           action.spawn = ["alacritty"];
         };
         "Mod+D" = {
-          action.spawn = ["fuzzel"];
+          action.spawn = ["anyrun"];
         };
 
         "XF86AudioRaiseVolume" = {
@@ -141,6 +141,7 @@
         "Mod+Shift+J" = {action.focus-monitor-down = [];};
         "Mod+Shift+K" = {action.focus-monitor-up = [];};
         "Mod+Shift+L" = {action.focus-monitor-right = [];};
+        "Mod+Shift+T" = {action.spawn-sh = ["theme-toggle"];};
 
         "Mod+Shift+Ctrl+Left" = {action.move-column-to-monitor-left = [];};
         "Mod+Shift+Ctrl+Down" = {action.move-column-to-monitor-down = [];};

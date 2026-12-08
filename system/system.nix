@@ -13,6 +13,8 @@
     experimental-features = ["nix-command" "flakes"];
   };
 
+  home-manager.backupFileExtension = "backup";
+
   boot = {
     blacklistedKernelModules = ["nouveau"];
     kernelModules = ["nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "hid-ite8291r3"];
@@ -184,7 +186,6 @@
     vulkan-tools
     git-lfs
     udiskie
-    yazi
     mihomo
     usbutils
     img2pdf
@@ -194,11 +195,12 @@
     steam-run
     gamescope
     llmfit
-    (mistral-rs.override
-      {
-        cudaPackages = pkgs.cudaPackages_13_2;
-        cudaCapability = "89";
-      })
+    ripgrep
+    # (mistral-rs.override
+    #   {
+    #     cudaPackages = pkgs.cudaPackages_13_2;
+    #     cudaCapability = "89";
+    #   })
     # (
     #   thunderbird.override
     #   {cudaSupport = false;}

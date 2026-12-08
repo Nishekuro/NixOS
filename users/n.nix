@@ -1,50 +1,24 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  # Путь к схемам GSettings, чтобы не было ошибки "No schemas installed"
+  schemaPath = "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}";
+
+  themeToggle = pkgs.writeShellScriptBin "theme-toggle" ''
+    export XDG_DATA_DIRS="${schemaPath}:$XDG_DATA_DIRS"
+
+    if grep -q "light-theme" /run/current-system/nixos-version; then
+      sudo /nix/var/nix/profiles/system/bin/switch-to-configuration test
+      ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+    else
+      sudo /nix/var/nix/profiles/system/specialisation/light/bin/switch-to-configuration test
+      ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
+    fi
+
+    # Мгновенный перезапуск панели ashell для применения новых цветов
+    systemctl --user restart ashell.service
+  '';
+in {
   home.username = "n";
   home.homeDirectory = "/home/n";
-  # users/n.nix — замени ВЕСЬ блок boinc на этот
 
-  home.packages = with pkgs; [];
-  programs.nushell.extraConfig = ''
-    def "boinc status" [] {
-      sudo -u boinc sh -c "cd /var/lib/boinc && boinccmd --get_project_status"
-    }
-
-    def "boinc tasks" [] {
-      sudo -u boinc sh -c "cd /var/lib/boinc && boinccmd --get_tasks"
-    }
-
-    def "boinc active" [] {
-      sudo -u boinc sh -c "cd /var/lib/boinc && boinccmd --get_simple_gui_info"
-    }
-
-    def "boinc state" [] {
-      sudo -u boinc sh -c "cd /var/lib/boinc && boinccmd --get_state"
-    }
-
-    def "boinc credit" [] {
-      sudo -u boinc sh -c "cd /var/lib/boinc && boinccmd --get_project_status"
-        | lines
-        | where $it =~ "name:|credit|jobs succeeded"
-    }
-
-    def "boinc start" [] { sudo systemctl start boinc }
-    def "boinc stop" [] { sudo systemctl stop boinc }
-    def "boinc restart" [] { sudo systemctl restart boinc }
-
-    def "boinc logs" [--follow (-f), --lines (-n): int = 50] {
-      if $follow {
-        sudo journalctl -u boinc -f
-      } else {
-        sudo journalctl -u boinc -n $lines --no-pager
-      }
-    }
-
-    def "boinc cpu" [] {
-      ps | where name =~ "boinc|rosetta|wcgrid|gerasim" | select pid name cpu mem
-    }
-
-    def "boinc gpu" [] {
-      nvidia-smi --query-compute-apps=pid,name,used_memory --format=csv,noheader | lines
-    }
-  '';
+  home.packages = [themeToggle];
 }
